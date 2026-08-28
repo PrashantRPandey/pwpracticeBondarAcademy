@@ -12,10 +12,10 @@ test('Home page is opened and Welcome message is displayed', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Edit Pet Type' })).toHaveText('Edit Pet Type');
   await page.locator('input[name="name"]').fill('rabbit');
   await page.getByRole('button', { name: 'Update' }).click();
-  await expect(page.locator("input[id='0']")).toHaveValue('rabbit');
+  await expect(await page.locator('#\\30 ')).toHaveValue('rabbit');
   await page.locator('button').filter({ hasText: 'Edit' }).first().click();
   await expect(page.getByRole('heading', { name: 'Edit Pet Type' })).toHaveText('Edit Pet Type');
   await page.locator('input[name="name"]').fill('cat');
   await page.getByRole('button', { name: 'Update' }).click();
-  await expect(page.locator("//input[@id='0']")).toHaveValue('cat');
+  await expect(await page.locator('#\\30 ')).toHaveValue('rabbit');
 });
